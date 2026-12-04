@@ -3,135 +3,692 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#f5f4ef">
-  <meta name="description" content="致敬郸城县光明中学 18 少科班。">
-  <meta property="og:type" content="website">
-  <meta property="og:title" content="致敬郸城县光明中学 18 少科班">
-  <meta property="og:description" content="故今日之责任，不在他人，而全在我少年。">
-  <title>致敬郸城县光明中学 18 少科班</title>
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23f5f4ef'/%3E%3Ctext x='32' y='41' font-family='Arial,sans-serif' font-size='24' text-anchor='middle' font-weight='700' fill='%23303a36'%3ESK%3C/text%3E%3C/svg%3E">
+  <meta name="description" content="《少科回忆录》—— 沽月著，2026 年冬。致敬郸城县光明中学 18 少科班。">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://sk.ha.cn/">
+  <meta property="og:title" content="少科回忆录 — 致敬郸城县光明中学 18 少科班">
+  <meta property="og:description" content="又是一年冬天了。记录在少科的那些日子。">
+  <link rel="canonical" href="https://sk.ha.cn/">
+  <title>少科回忆录</title>
+  <link rel="icon" href="https://s.guyue.me/img/sk.png">
+  <link rel="apple-touch-icon" href="https://s.guyue.me/img/sk.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script>
+    (function () {
+      var d = document.documentElement;
+      try {
+        var t = localStorage.getItem("theme") || "system";
+        var resolved = t === "system"
+          ? (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light")
+          : t;
+        d.classList.remove("light", "dark");
+        d.classList.add(resolved);
+        d.style.colorScheme = resolved;
+      } catch (e) {}
+    })();
+  </script>
   <style>
     :root {
-      --paper: #f5f4ef;
-      --ink: #2c3532;
-      --muted: #7a817b;
-      --accent: #8f4d3e;
-      --font: "Microsoft YaHei", "微软雅黑", "PingFang SC", "Noto Sans CJK SC", "Source Han Sans SC", Arial, sans-serif;
+      --bg: #ffffff;
+      --fg: #000000;
+      --muted: #737373;
+      --surface: #f5f5f5;
+      --toc-bar: #e5e5e5;
+      --toc-bar-active: #737373;
+      --font-sc: "Noto Serif SC", "Source Han Serif SC", "Songti SC", "STSong", Georgia, serif;
+      --font-sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
     }
-    * { box-sizing: border-box; }
-    html, body { height: 100%; }
+
+    html.dark {
+      --bg: #000000;
+      --fg: #ffffff;
+      --muted: #a3a3a3;
+      --surface: #141414;
+      --toc-bar: #262626;
+      --toc-bar-active: #a3a3a3;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--bg);
+      color: var(--fg);
+    }
+
     body {
       margin: 0;
       min-width: 320px;
-      background: var(--paper);
-      color: var(--ink);
-      font-family: var(--font);
+      background-color: var(--bg);
+      color: var(--fg);
+      font-family: var(--font-sc);
       -webkit-font-smoothing: antialiased;
       text-rendering: optimizeLegibility;
+      transition: background-color 0.2s ease, color 0.2s ease;
     }
-    ::selection { background: rgba(143, 77, 62, 0.18); }
-    .page {
-      min-height: 100svh;
-      display: grid;
-      place-items: center;
-      padding: 56px 24px;
+
+    ::selection {
+      background: var(--fg);
+      color: var(--bg);
     }
-    .wrap {
-      width: min(100%, 820px);
-      text-align: center;
+
+    /* 顶部固定栏（无任何边框线） */
+    .site-header-wrap {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 3rem;
+      z-index: 50;
+      transition: background-color 0.3s ease, backdrop-filter 0.3s ease;
     }
-    blockquote {
-      margin: 0;
-      padding: 0;
-      border: 0;
+
+    .site-header-wrap.scrolled {
+      background-color: rgba(255, 255, 255, 0.72);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
     }
-    .quote {
-      font-size: clamp(19px, 2.1vw, 27px);
-      line-height: 2.02;
-      letter-spacing: 0.025em;
-      font-weight: 400;
+
+    html.dark .site-header-wrap.scrolled {
+      background-color: rgba(0, 0, 0, 0.72);
     }
-    .quote p {
-      margin: 0;
+
+    .site-header {
+      width: 100%;
+      max-width: 80rem;
+      height: 100%;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.875rem;
     }
-    .quote p + p {
-      margin-top: 2px;
-    }
-    .mark {
-      color: var(--accent);
-      font-weight: 600;
-    }
-    .ellipsis {
-      margin: 18px 0;
-      color: var(--muted);
-      letter-spacing: 0.2em;
-    }
-    .source {
-      margin: 26px 0 0;
-      font-size: 12px;
-      color: var(--muted);
-      letter-spacing: 0.12em;
-    }
-    .dedication {
-      margin: 36px 0 0;
-      font-size: clamp(18px, 1.7vw, 22px);
+
+    .site-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.625rem;
+      color: var(--fg);
+      text-decoration: none;
       font-weight: 500;
-      letter-spacing: 0.12em;
-      color: var(--accent);
     }
-    @media (max-width: 680px) {
-      .page {
-        padding: 44px 20px;
-      }
-      .wrap {
-        width: min(100%, 520px);
-      }
-      .quote {
-        font-size: clamp(15px, 4.5vw, 18px);
-        line-height: 1.98;
-        letter-spacing: 0;
-      }
-      .ellipsis {
-        margin: 14px 0;
-      }
-      .source {
-        margin-top: 22px;
-        font-size: 11px;
-        letter-spacing: 0.06em;
-      }
-      .dedication {
-        margin-top: 30px;
-        font-size: clamp(15px, 4.4vw, 18px);
-        letter-spacing: 0.06em;
-        line-height: 1.8;
+
+    .site-logo {
+      width: 1.75rem;
+      height: 1.75rem;
+      object-fit: contain;
+      display: block;
+      background-color: transparent;
+    }
+
+    /* 明暗切换图标组（参考 skywt.cn，无边框线） */
+    .theme-toggle {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.1875rem;
+      border-radius: 0.5rem;
+      background-color: var(--surface);
+      gap: 0.125rem;
+    }
+
+    .theme-btn {
+      appearance: none;
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      width: 1.75rem;
+      height: 1.625rem;
+      border-radius: 0.375rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      padding: 0;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .theme-btn:hover {
+      color: var(--fg);
+    }
+
+    .theme-btn.active {
+      background-color: var(--bg);
+      color: var(--fg);
+    }
+
+    .theme-btn svg {
+      width: 0.9375rem;
+      height: 0.9375rem;
+      fill: currentColor;
+      display: block;
+    }
+
+    /* 主容器与正文宽度（对齐 skywt.cn container-prose: 36rem） */
+    .main {
+      width: 100%;
+      padding: 7.5rem 1.5rem 6rem;
+      min-height: 80svh;
+    }
+
+    .container-prose {
+      max-width: 36rem;
+      margin-inline: auto;
+    }
+
+    /* 文章头部 */
+    .post-header {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      margin: 2rem 0 2.5rem;
+    }
+
+    .post-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.5rem 1rem;
+      font-size: 0.875rem;
+      color: var(--muted);
+    }
+
+    .post-meta-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.375rem;
+    }
+
+    .post-meta-item svg {
+      width: 0.9375rem;
+      height: 0.9375rem;
+      fill: currentColor;
+      flex-shrink: 0;
+    }
+
+    .post-title {
+      margin: 0;
+      font-size: 1.5rem;
+      line-height: 2rem;
+      font-weight: 700;
+      color: var(--fg);
+    }
+
+    /* 正文相对定位容器（右侧挂载目录） */
+    .prose-wrap {
+      position: relative;
+    }
+
+    /* 右侧悬浮目录（完全参考 skywt.cn） */
+    .toc-rail {
+      display: none;
+      position: absolute;
+      right: 0;
+      top: 0;
+      bottom: 0;
+      transform: translateX(100%);
+    }
+
+    @media (min-width: 64rem) {
+      .toc-rail {
+        display: block;
       }
     }
-    @media (prefers-reduced-motion: no-preference) {
-      .wrap {
-        animation: fadeIn 0.7s ease-out both;
+
+    .toc {
+      position: sticky;
+      top: 4rem;
+      margin-left: 2rem;
+      width: 12rem;
+      height: calc(100svh - 7rem);
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      font-size: 0.875rem;
+      line-height: 1.25rem;
+      font-family: var(--font-sans);
+    }
+
+    @media (min-width: 80rem) {
+      .toc {
+        width: 16rem;
+        margin-left: 4rem;
       }
-      @keyframes fadeIn {
-        from { opacity: 0; transform: translateY(8px); }
-        to { opacity: 1; transform: translateY(0); }
+    }
+
+    .toc-heading {
+      color: var(--fg);
+      opacity: 0;
+      transition: opacity 0.15s ease;
+    }
+
+    .toc:hover .toc-heading {
+      opacity: 1;
+    }
+
+    .toc-link {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      text-decoration: none;
+      color: var(--muted);
+      transition: color 0.15s ease;
+    }
+
+    .toc-link:hover {
+      color: var(--fg);
+    }
+
+    .toc-link.active {
+      color: var(--fg);
+    }
+
+    .toc-bar {
+      width: 0.75rem;
+      height: 0.25rem;
+      border-radius: 0.25rem;
+      background-color: var(--toc-bar);
+      flex-shrink: 0;
+      transition: background-color 0.15s ease;
+    }
+
+    .toc-link.active .toc-bar {
+      background-color: var(--toc-bar-active);
+    }
+
+    .toc-text {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      opacity: 0;
+      transition: opacity 0.15s ease;
+    }
+
+    .toc-link.active .toc-text,
+    .toc:hover .toc-text {
+      opacity: 1;
+    }
+
+    /* 正文排版（参考 skywt.cn prose） */
+    .prose {
+      font-size: 1rem;
+      line-height: 1.75;
+      font-weight: 450;
+      color: var(--fg);
+    }
+
+    .prose p {
+      margin: 1rem 0;
+    }
+
+    .prose h2 {
+      margin: 2.25rem 0 1rem;
+      font-size: 1.25rem;
+      line-height: 1.75rem;
+      font-weight: 700;
+      color: var(--fg);
+      scroll-margin-top: 4rem;
+    }
+
+    .prose h3 {
+      margin: 1.5rem 0 0.75rem;
+      font-size: 1.0625rem;
+      line-height: 1.625rem;
+      font-weight: 600;
+      color: var(--fg);
+    }
+
+    .prose .note {
+      color: var(--muted);
+      font-size: 0.9375rem;
+      margin-bottom: 1.75rem;
+    }
+
+    .prose .indent-block {
+      margin: 1.25rem 0;
+      padding: 0.875rem 1.25rem;
+      background-color: var(--surface);
+      border-radius: 0.5rem;
+    }
+
+    .prose .indent-block p {
+      margin: 0.375rem 0;
+    }
+
+    .prose .indent-block p:first-child {
+      margin-top: 0;
+    }
+
+    .prose .indent-block p:last-child {
+      margin-bottom: 0;
+    }
+
+    .prose .pledge-title {
+      margin: 1.5rem 0 0.5rem;
+      font-size: 0.9375rem;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    /* 页脚 */
+    .site-footer {
+      max-width: 36rem;
+      margin: 4rem auto 0;
+      font-size: 0.875rem;
+      color: var(--muted);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    .site-footer a {
+      color: var(--muted);
+      text-decoration: none;
+      transition: color 0.15s ease;
+    }
+
+    .site-footer a:hover {
+      color: var(--fg);
+    }
+
+    @media (max-width: 40rem) {
+      .main {
+        padding: 5.5rem 1.25rem 4.5rem;
+      }
+
+      .site-header {
+        padding: 0 1.25rem;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+      * {
+        transition: none !important;
       }
     }
   </style>
 </head>
-<body>
-  <main class="page">
-    <div class="wrap">
-      <blockquote class="quote" cite="https://zh.wikisource.org/wiki/%E5%B0%91%E5%B9%B4%E4%B8%AD%E5%9C%8B%E8%AA%AA">
-        <p><span class="mark">“</span>故今日之责任，不在他人，而全在我少年。</p>
-        <p>少年智则国智，少年富则国富；</p>
-        <p>少年强则国强，少年独立则国独立；</p>
-        <p>少年自由则国自由，少年进步则国进步。</p>
-        <p class="ellipsis">……</p>
-        <p>美哉我少年中国，与天不老！</p>
-        <p>壮哉我中国少年，与国无疆！<span class="mark">”</span></p>
-      </blockquote>
-      <p class="source">—— 梁启超《少年中国说》节选</p>
-      <p class="dedication">致敬郸城县光明中学 18 少科班</p>
+<body id="top">
+  <div class="site-header-wrap" id="siteHeader">
+    <header class="site-header">
+      <a class="site-brand" href="#top">
+        <img class="site-logo" src="https://s.guyue.me/img/sk.png" alt="18 少科班">
+        <span>光明少科班</span>
+      </a>
+      <div class="theme-toggle" role="group" aria-label="切换明暗主题">
+        <button class="theme-btn" type="button" data-theme-value="system" aria-label="跟随系统主题" title="跟随系统">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 16H20V5H4V16ZM13 18V20H17V22H7V20H11V18H2.9918C2.44405 18 2 17.5511 2 16.9925V4.00748C2 3.45107 2.45531 3 2.9918 3H21.0082C21.556 3 22 3.44892 22 4.00748V16.9925C22 17.5489 21.5447 18 21.0082 18H13Z"/></svg>
+        </button>
+        <button class="theme-btn" type="button" data-theme-value="light" aria-label="浅色模式" title="浅色模式">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 18C8.68629 18 6 15.3137 6 12C6 8.68629 8.68629 6 12 6C15.3137 6 18 8.68629 18 12C18 15.3137 15.3137 18 12 18ZM12 16C14.2091 16 16 14.2091 16 12C16 9.79086 14.2091 8 12 8C9.79086 8 8 9.79086 8 12C8 14.2091 9.79086 16 12 16ZM11 1H13V4H11V1ZM11 20H13V23H11V20ZM3.51472 4.92893L4.92893 3.51472L7.05025 5.63604L5.63604 7.05025L3.51472 4.92893ZM16.9497 18.364L18.364 16.9497L20.4853 19.0711L19.0711 20.4853L16.9497 18.364ZM19.0711 3.51472L20.4853 4.92893L18.364 7.05025L16.9497 5.63604L19.0711 3.51472ZM5.63604 16.9497L7.05025 18.364L4.92893 20.4853L3.51472 19.0711L5.63604 16.9497ZM23 11V13H20V11H23ZM4 11V13H1V11H4Z"/></svg>
+        </button>
+        <button class="theme-btn" type="button" data-theme-value="dark" aria-label="深色模式" title="深色模式">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 7C10 10.866 13.134 14 17 14C18.9584 14 20.729 13.1957 21.9995 11.8995C22 11.933 22 11.9665 22 12C22 17.5228 17.5228 22 12 22C6.47715 22 2 17.5228 2 12C2 6.47715 6.47715 2 12 2C12.0335 2 12.067 2 12.1005 2.00049C10.8043 3.27098 10 5.04157 10 7ZM4 12C4 16.4183 7.58172 20 12 20C15.0583 20 17.7158 18.2839 19.062 15.7621C18.3945 15.9187 17.7035 16 17 16C12.0294 16 8 11.9706 8 7C8 6.29648 8.08133 5.60547 8.2379 4.938C5.71611 6.28423 4 8.9417 4 12Z"/></svg>
+        </button>
+      </div>
+    </header>
+  </div>
+
+  <main class="main">
+    <div class="container-prose">
+      <div class="post-header">
+        <div class="post-meta">
+          <span class="post-meta-item">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 3H21C21.5523 3 22 3.44772 22 4V20C22 20.5523 21.5523 21 21 21H3C2.44772 21 2 20.5523 2 20V4C2 3.44772 2.44772 3 3 3H7V1H9V3H15V1H17V3ZM4 9V19H20V9H4ZM6 11H8V13H6V11ZM6 15H8V17H6V15ZM10 11H18V13H10V11ZM10 15H15V17H10V15Z"/></svg>
+            2026 年冬
+          </span>
+          <span>沽月</span>
+          <span>致敬郸城县光明中学 18 少科班</span>
+        </div>
+        <h1 class="post-title" lang="zh-CN">少科回忆录</h1>
+      </div>
+
+      <div class="prose-wrap">
+        <div class="toc-rail">
+          <nav class="toc" aria-label="目录">
+            <div class="toc-heading">目录</div>
+            <a class="toc-link" href="#对少科的初印象">
+              <span class="toc-bar"></span>
+              <span class="toc-text">对少科的初印象</span>
+            </a>
+            <a class="toc-link" href="#关于少科班级位置">
+              <span class="toc-bar"></span>
+              <span class="toc-text">关于少科班级位置</span>
+            </a>
+            <a class="toc-link" href="#关于宿舍">
+              <span class="toc-bar"></span>
+              <span class="toc-text">关于宿舍</span>
+            </a>
+            <a class="toc-link" href="#关于少科精神">
+              <span class="toc-bar"></span>
+              <span class="toc-text">关于少科精神</span>
+            </a>
+            <a class="toc-link" href="#关于班级人数">
+              <span class="toc-bar"></span>
+              <span class="toc-text">关于班级人数</span>
+            </a>
+            <a class="toc-link" href="#关于少科同学墙">
+              <span class="toc-bar"></span>
+              <span class="toc-text">关于少科同学墙</span>
+            </a>
+            <a class="toc-link" href="#关于钱老师">
+              <span class="toc-bar"></span>
+              <span class="toc-text">关于钱老师</span>
+            </a>
+          </nav>
+        </div>
+
+        <article id="post-content" class="prose" lang="zh-CN">
+          <p class="note">注：少科班是我初中三年所在的班级名称。</p>
+
+          <p>又是一年冬天了。每每到了冬天，总会想起在少科的那些日子，到今天，自己已经从少科毕业了五年半了，时常觉得自己应该找个时间好好地梳理记录一下自己在少科的一些回忆，但又苦于各种原因没有动笔。最近两天又时常想起少科，恰巧又有些空闲，我觉得自己必须要写点什么了。</p>
+          <p>对少科的记忆只剩下些零落的碎片了，所以我也只能通过自己仍有印象的各种元素来组织梳理对少科的回忆了。</p>
+
+          <h2 id="对少科的初印象">对少科的初印象</h2>
+          <p>在我六年级上学期及之前，我一直在我老家的农村小学读书，生活日复一日，但也算快乐，那时的我从未想到过离开家会怎样。一个偶然的机会加上父母的一个突然的决定，我在六年级下学期参加了县城小学的插班生考试，并以第四名的成绩从一千多人中挤身而出，从那时候我来到了县城读书，那是我第一次离开家。</p>
+          <p>临近毕业时，初中部的“重点班”来小学部招学生，当时听老师介绍有什么少科班、火龙班、梦之班，不知道是什么，感觉很厉害，又感觉离自己很遥远。作为分母参加了三场选拔考试，只记得英语试卷根本看不明白。后来被通知去面试，才知道自己是总成绩第三名。</p>
+          <p>少科班时任语文老师曹老师和班主任钱老师（后来才知道）面试的我，只记得当时自己很紧张，嗓子还是哑的。进到面试间中，我站的太靠前，曹老师提醒我靠后一些，便开始提问。至今记得的问题已没有几个了。</p>
+          <div class="indent-block">
+            <p>“你的嗓子为什么是哑的？”“跑操喊口号太大声把嗓子喊哑了。”</p>
+            <p>“你喜欢诗词吗？”“差不多吧。”</p>
+            <p>......</p>
+          </div>
+          <p>后来被通知成功被少科班录取了。</p>
+          <p>惊讶、欣喜又有些惶恐不安。</p>
+          <p>处于这种心情，那个暑假一直在学一些小初衔接的知识，虽然也没学几页。</p>
+          <p>时间来到九月，开学报道，先在班里交了学费领了床上四件套，再次见到了钱老师，知道了她就是班主任。</p>
+          <p>之后来到宿舍，母亲本想把床单被罩洗了再给我送过来，但被当时正站在宿舍里的曹老师拒绝了，他要求必须当时换上，那是我第一次感受到这位老师的严厉。我并没有太多收拾床铺的经验，在上铺手忙脚乱的，邻铺的刘同学帮了我一把，那是我在少科认识的第一个同学。下文就以同学 Liu 相称吧。</p>
+          <p>收拾妥当，和父母道别，来到班级里。之后就是分组，然后背校规。分组后我的同桌，也是当时的小组长，王同学（同学 Wang），是我在少科认识的第二个同学。我的前桌，另一个小组的一个女生，朱同学（同学 Zhu），在前后桌抽查背诵校规的时候抽查我背诵，也算印象比较深刻了。</p>
+          <p>第一天倒也没认识几个人，自己的内心只有惶恐和不安，只是觉得大家都很厉害，老师也相当严厉。</p>
+          <p>第二天是摸底考试，这是光明（我的初中的名称）的老传统了，每逢新学期的第二天就会举行一次考试。</p>
+          <p>之后便是体操练习和其他的入学教育。</p>
+          <p>这就差不多是对少科的初印象了。</p>
+
+          <h2 id="关于少科班级位置">关于少科班级位置</h2>
+          <p>我初中三年一直在光明北校，校区的教学楼是三面成环的，一面朝南，一面朝西，一面朝北。少科班的位置就在朝南的那栋楼的三楼的最西端。尽管各个校区的年级安排一直在变动，但是少科班的位置始终不变。我初一时，北校区有 18 个初一班。从我初二时，北校区就改成只容纳初三班了，但是少科的位置始终没变，所以我初二时整个北校区只有少科一个班是初二，其他班都是毕业班。</p>
+          <p>光明对少科的定位是重中之重，所以自然会有很多“特权”，这只不过是特权之一。</p>
+
+          <h2 id="关于宿舍">关于宿舍</h2>
+          <p>我在刚去北校时，那刚新建成一座宿舍楼，还没有学生入住，所以很自然的让几个“重点班”的学生住了进去，只记得当时是一个班占一层楼，所以空间相当富裕，少科的男生当时住在五楼，所有女生住在六楼，六楼和五楼之间有一道门，会有值班老师定时开关。</p>
+          <p>二楼楼梯对面的房间是心理咨询室，咨询师是王老师，她会在每周日晚上给我们上一堂心理课程，那是我为数不多的轻松时光的一部分。</p>
+          <p>到了初二，北校区的其他班级全部换成了毕业班，只剩下少科一个班是初二了，新建成的宿舍楼也被“征用”为女生宿舍了，少科的男生“被迫”迁到了六楼。所以不难想到，每次我们回宿舍的时候，必须穿过二至五层的女生宿舍楼梯到达六楼，每次起床后，也必须穿过五至二层的女生宿舍到达一楼。上楼一般不赶时间，人挤一点是无所谓的。可如果是下楼，我们每次必须要提前十分钟起床，因为只有这样，才能赶在人流高峰前到达一楼。晚出宿舍一点会怎样？应该比较容易想到吧。</p>
+          <p>到了初三，情况有所改变，学校应该是意识到了这样安排的不合理，所以专门为六楼的男生建了一个室外楼梯。为什么不搬宿舍呢？因为这座新建成的宿舍楼比老宿舍楼的环境好太多了。也算是“特权”之一吧。</p>
+
+          <h2 id="关于少科精神">关于少科精神</h2>
+          <p>刚进少科班时，首先学习的就是誓词与口号，包括班级誓词、早操誓词、跑操口号，这些东西一喊就是三年。当时觉得这些东西过于形式化了，现在看来，自己从中还是受益匪浅的。依据我的会回忆，誓词如下：</p>
+
+          <p class="pledge-title">班级誓词</p>
+          <div class="indent-block">
+            <p>我是光明学子，我宣誓并做到：</p>
+            <p>超越自己，我的责任。</p>
+            <p>班级荣辱，我的责任。</p>
+            <p>光明辉煌，我的责任。</p>
+            <p>家乡富强，我的责任。</p>
+            <p>实现中国梦，我的责任。</p>
+            <p>自尊自爱，自信自强。x3</p>
+            <p>勇于挑战，敢于担当。x3</p>
+          </div>
+
+          <p class="pledge-title">早操誓词</p>
+          <div class="indent-block">
+            <p>今天，又是美好而崭新的一天。</p>
+            <p>是我生命中从未经历过的一天。</p>
+            <p>我相信会有好事情发生在我身上。</p>
+            <p>因为今天到处充满了爱与机会，还有正能量。</p>
+            <p>我身上充满了信心和力量！</p>
+            <p>Yes！！！</p>
+          </div>
+
+          <p class="pledge-title">跑操口号</p>
+          <div class="indent-block">
+            <p>光明学子，自立自强。</p>
+            <p>少科有我，再创辉煌。</p>
+          </div>
+
+          <p>所以什么是少科精神呢？我觉得就在这誓词与口号中。这些文字至今对我影响深远。</p>
+
+          <h2 id="关于班级人数">关于班级人数</h2>
+          <p>按照钱老师对少科的构想，从标准上讲，少科应该是 36 人，即“少科三十六子”。但是因为其他的种种原因和具体情况，总会有些变动。</p>
+          <p>少科班是 2017 年成立的，刚成立时从当时初二升初三的学生中选拔了 36 人，组成了第一届少科班。2018 年夏天，第一届少科班学生参加高考，毕业。</p>
+          <p>2018 年秋，我初一刚入学时，少科是 30 人，是从小学部选拔上来的。</p>
+          <p>初一上学期期中后的选拔考试后，变为 36 人。</p>
+          <p>初一下学期期末前后的选拔考试后，仍为 36 人。</p>
+          <p>初二前的暑假从插班生中进行了一次选拔，人数增加至 50 人。</p>
+          <p>初二下学期期末前后的选拔考试后，仍为 50 人左右。</p>
+          <p>初三整体仍保持 50 人左右，不再举行“大换血”式的选拔考试，但仍保持着不间断地个位数的人员流动。</p>
+
+          <h2 id="关于少科同学墙">关于少科同学墙</h2>
+          <p>少科班教室后面的墙是用来张贴各位同学的一些梦想和目标的，每一位同学的小目标和大梦想都会摆放到哪里。当然，只有人数不超过 36 的时候一直是这样做的，人数超过 36 时便是依据每次考试成绩取 36 位。</p>
+          <p>在我刚进少科班时，少科班同学墙上放的还是师兄师姐的大梦想小目标，当时我没事的时候喜欢琢磨那面墙，满怀着对师兄师姐的崇拜，毕竟当时的我连我自己能在少科班待多久都不知道。</p>
+          <p>那时候的我还不知道师兄师姐写下的 CEO、CFO 是什么意思，只是觉得非常厉害。</p>
+          <p>约莫是过了一个学期吧，也就是经历过第一次选拔之后，钱老师安排把后墙重新装饰了一下，从那之后，班里的 36 位同学每人可以放自己的三样东西在那里：照片、大梦想、小目标。这面墙的装饰一直维持到了我从少科毕业。</p>
+          <p>我在少科待了三年。这三年里，这三样东西一共用了两版。第一版是初一上冬天拍摄的照片和写下的目标，第二版的时间有些记忆模糊了，大概是在初二下到初三上。</p>
+          <p>这两版的具体内容我大致还记得，两版的小目标大致相同也比较庸俗，无非就是什么月考期末全班前十全校前十、中考全班前十全县前二十罢了。大梦想值得说一说，第一版的大梦想我写的应该是考上清华大学，成为一名中科院院士；第二版写的是考上浙江大学，成为一名网络安全工程师（白帽黑客）。因为初二升初三那段时间我对计算机相关的东西比较痴迷，我的第一台电脑就是在那个暑假获得的。</p>
+
+          <h2 id="关于钱老师">关于钱老师</h2>
+          <p>钱老师是少科班的灵魂人物。</p>
+          <p>钱老师在 17 年少科班成立时担任班主任，是少科班的第一任班主任。至于在那之前的经历，我就了解甚少了，只知道钱老师曾在周口恒大中学任教。</p>
+          <p>钱老师是少科班的数学老师，是我进入少科班前的面试老师之一。</p>
+          <p>钱老师一直给我一种慈祥又严厉的感觉。在班级管理方面，钱老师一直很看重班级和同学的“精气神”，尽管已年近五旬，但她一直给人一种斗志昂扬的感觉。只要是钱老师来上课，那么课前一定会有集体宣誓环节，钱老师会以“我是光明学子，我宣誓并做到，开始！”开头，誓词就是班级誓词。宣誓一定要声音洪亮节奏紧凑并有气势，如果不合要求便要再做一次。鼓掌方面，钱老师也有专门的要求，掌声要遵循“一二，一二三”的节奏，只鼓五下。</p>
+          <p>在班级的日常管理运营方面，少科班采用量化分管理制度。每位同学的好的表现与坏的表现都会通过量化分来记录，每位同学的得分最终会汇总到小组得分里，以两周为一个周期，得分低的小组会得到多值日打扫卫生的奖励，钱老师任务打扫卫生可以在一定程度上扫清心里的问题与障碍，当时的我很不理解这些，现在看来，这是很合理且有道理有作用的。</p>
+          <p>提起量化分，我总会想起钱老师规定数学考试满分奖励量化分十分这点，如果没有满分则按照高分从高往低依次加分。因为当时的我极度偏科数学，所以自己凭借着这条规定加了不少分，最极端的一周内依靠这点加了有好几十分。</p>
+          <p>钱老师一直说她把我们当做她自己的孩子看待，她的确是这么做的。记得有段时间班里的饮水机不能加热了，钱老师直接就将家里的饮水机拿来给同学们用了。还有一次，她将她儿子寄过来的糖酥带到班里分给了同学们。类似的事有很多很多。</p>
+          <p>钱老师是我此生遇到过的对我影响最大的老师之一，不只是上面这些，还有一些其他的只与我个人有关的事，这些事中最值得一提的事是关乎我在少科班中的存留的。</p>
+          <p>前面已经提到过了少科班是经常会举行选拔考试的，第一次选拔考试就是七年级上学期。在那学期的期中考试前，钱老师说过她计划通过期中考试来从全校学生中确定入围选拔考试的资格，但那次期中考试我考的很差，并没有满足提前确定的要求，和我一样的同学还有另外几个，钱老师后来又改了主意告诉我们说她准备让全班参加选拔考试。我以选拔考试成绩位居全校前列的成绩留了下来。钱老师后来在其他考试中还暗示过我是不是平常不认真对待考试，其实至少我是明白的，那只是因为选拔考试题目太难了，我擅长做难题。</p>
+          <p>我始终很感谢钱老师，不只是她做的和我相关的事影响了我，还有她的行为处事的方式以及她的“精气神”，那些东西至今都对我有很大影响。</p>
+        </article>
+      </div>
     </div>
+
+    <footer class="site-footer">
+      <span>未完待续</span>
+      <a href="#top">回到顶部</a>
+    </footer>
   </main>
+
+  <script>
+    (function () {
+      var header = document.getElementById("siteHeader");
+      var themeButtons = Array.prototype.slice.call(document.querySelectorAll(".theme-btn"));
+      var media = window.matchMedia("(prefers-color-scheme: dark)");
+
+      function getSavedTheme() {
+        try {
+          return localStorage.getItem("theme") || "system";
+        } catch (e) {
+          return "system";
+        }
+      }
+
+      function applyTheme(mode) {
+        var resolved = mode === "system" ? (media.matches ? "dark" : "light") : mode;
+        document.documentElement.classList.remove("light", "dark");
+        document.documentElement.classList.add(resolved);
+        document.documentElement.style.colorScheme = resolved;
+        themeButtons.forEach(function (btn) {
+          btn.classList.toggle("active", btn.getAttribute("data-theme-value") === mode);
+        });
+      }
+
+      themeButtons.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var mode = btn.getAttribute("data-theme-value");
+          try {
+            localStorage.setItem("theme", mode);
+          } catch (e) {}
+          applyTheme(mode);
+        });
+      });
+
+      if (media.addEventListener) {
+        media.addEventListener("change", function () {
+          if (getSavedTheme() === "system") applyTheme("system");
+        });
+      }
+
+      applyTheme(getSavedTheme());
+
+      // 顶部栏滚动模糊效果（参考 skywt.cn window.scrollY > 50）
+      function updateHeader() {
+        if (header) {
+          header.classList.toggle("scrolled", window.scrollY > 50);
+        }
+      }
+
+      // 目录滚动高亮（完全参考 skywt.cn）
+      var tocLinks = Array.prototype.slice.call(document.querySelectorAll(".toc-link"));
+      var headings = tocLinks.map(function (link) {
+        var id = decodeURIComponent(link.getAttribute("href").slice(1));
+        return document.getElementById(id);
+      }).filter(Boolean);
+
+      function updateToc() {
+        if (headings.length === 0) return;
+        var y = window.scrollY;
+        var activeId = "";
+        for (var i = 0; i < headings.length; i++) {
+          var top = headings[i].getBoundingClientRect().top + y;
+          if (y >= top - 128) {
+            activeId = headings[i].id;
+          } else {
+            break;
+          }
+        }
+        if (!activeId && y < 200) {
+          activeId = headings[0].id;
+        }
+        tocLinks.forEach(function (link) {
+          var id = decodeURIComponent(link.getAttribute("href").slice(1));
+          link.classList.toggle("active", id === activeId);
+        });
+      }
+
+      var ticking = false;
+      function onScroll() {
+        if (!ticking) {
+          ticking = true;
+          requestAnimationFrame(function () {
+            ticking = false;
+            updateHeader();
+            updateToc();
+          });
+        }
+      }
+
+      window.addEventListener("scroll", onScroll, { passive: true });
+      updateHeader();
+      updateToc();
+    })();
+  </script>
 </body>
 </html>
